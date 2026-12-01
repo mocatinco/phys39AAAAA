@@ -1,7 +1,10 @@
 Checking the one lump approximation is valid: 
 Bi_perp = hR/2k 
 take k = 167 W/(mK)
-then, \text{Bi}_{\perp} = \frac{\left(10 \, \frac{\text{W}}{\text{m}^2 \cdot \text{K}}\right) \left(0.0127 \, \text{m}\right)}{2 \left(167 \, \frac{\text{W}}{\text{m} \cdot \text{K}}\right)} = 0.0003 which is much smaller than 1 so we can approximate our rod to have one temperature throughout all of its cross sections. 
+then, 
+\text{Bi}_{\perp} = \frac{\left(10 \, \frac{\text{W}}{\text{m}^2 \cdot \text{K}}\right) \left(0.0127 \, \text{m}\right)}{2 \left(167 \, \frac{\text{W}}{\text{m} \cdot \text{K}}\right)} = 0.0003 which is much smaller than 1 so we can approximate our rod to have one temperature throughout all of its cross sections. 
+\text{Bi}_{\perp} = \frac{\left(10 \, \frac{\text{W}}{\text{m}^2 \cdot \text{K}}\right) \left(0.0127 \, \text{m}\right)}{2 \left(167 \, \frac{\text{W}}{\text{m} \cdot \text{K}}\right)} = 0.0003
+
 
 
 Graph: 

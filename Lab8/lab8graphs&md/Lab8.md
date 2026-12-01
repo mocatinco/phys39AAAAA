@@ -119,7 +119,7 @@ The measured rod-base T1 supplies the Angstrom boundary condition because it is 
 
 What do the characteristic lengths mean in T(x,t)? Give the temperature expression, its boundary conditions, and the forms used for the mean and oscillation. Reuse the Stage 6 characteristic-length plot generated from measured parameters over 100–500 s, including fitted lengths and uncertainties. Identify the terms controlling mean excess temperature, oscillation amplitude, and phase. Interpret ℓmean = 1/m, ℓamp = 1/q, and ℓphase = 1/q′. Explain how period affects the lengths, signal quality, and sensor placement. Point to these effects in the Question 4 histories and reference the finite-rod checks and derivation in your notes.
 
-
+![alt text](<18.10characteristic length.png>)
 *Figures: (left) Characteristic lengths vs. drive period — ℓamp, ℓphase, and ℓmean with a √P guide; the 100 s ℓmean is marked unreliable and rod 3 is excluded. (right) Amplitude decay vs. sensor index (x/Δ) on a log scale for P = 100–500 s; open markers are points with SNR < 4 and are not fitted.*
 
 | P (s) | ℓmean = 1/m (cm) | ℓamp = 1/q (cm) | ℓphase = 1/q′ (cm) | α = ω/(2qq′) (Δ²/s) |

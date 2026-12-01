@@ -103,6 +103,8 @@ These raw-PWM trials establish how the actuator responds in an open loop. Reachi
 
 # Part 2
 
+## Question 1 
+
 Uncompensated sinusoidal PWM fitted the PWM with a sine function and did not track the output, so there was always an amplitude and phase offset between the target temperature and the temperature output by the program. P-only control was better than uncompensated sinusoidal PWM because it would correct the PWM based on the error between the current temperature and target temperature. However, P-only control has a significant phase shift between the set temperature and the temperature it was outputting. PI control was able to fix the phase shift between the set temperature and the output temperature so they matched. The 300 s and the 200 s period measurements approached the 40 + 16 sin(2πt/τ) target as they met every criterion. The data sets with Kp of 40 and a Ki of 1 came closest.
 
 For the table, refer to the table in 18.7. The integral Ki is for fixing the steady-state droop. Because P control requires a non-zero temperature error to maintain the heat flow needed to counteract ambient thermal leaks, there is a permanent offset called the steady-state droop. The integral term, Ki, sums past errors over time, and the accumulated integral term holds a steady baseline output power while also driving error to 0 and thus eliminating the steady-state droop error.

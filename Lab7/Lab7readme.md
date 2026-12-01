@@ -146,9 +146,7 @@ Yes. Bi⊥ ≈ 3×10⁻⁴, about 300 times below the usual threshold of 0.1, an
 
 ## Assumptions and caveats
 
-- **Ambient temperature** is taken as 22.0 °C as instructed; the file has no logged room temperature. Results shift by about 0.18 1/m in $m$ per °C.
 - **Diameter uncertainty** (±0.1 mm) is assumed.
-- **Rod length** is taken as 12 in measured from the TEC end (x = 0); if x = 0 sits elsewhere the fit should be redone.
 - **Not fully stationary:** the rods were still rising 0.1–0.2 °C per 100 s; covered by the 0.3 °C per-point allowance.
 - $m$ lumps all side heat loss (convection plus radiation) into one effective $h$.
-- If the rod is aluminium ($k \approx 170$–230 W/m·K), $m = 4.04$ gives $h \approx 8.8$–11.9 W/m²·K, a plausible natural-convection value. The material was not specified.
+- assumed the aluminium rod has the following material constants: ($k \approx 170$–230 W/m·K), $m = 4.04$ gives $h \approx 8.8$–11.9 W/m²·K

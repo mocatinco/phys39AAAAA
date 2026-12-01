@@ -1,60 +1,57 @@
 ## 18.1 & 18.2
 
-![alt text](rods_signals.png)
+![Rod temperatures, current and PWM vs time](rods_signals.png)
 
 *Figure: Rod temperatures (Rods 1–5 and TEC), signed current, and signed PWM vs. time. Current was 0 for the entire run. PWM shows a ~255 pulse starting near 30 s and a ~100 pulse from ~130 s to ~245 s. TEC peaks near 63 °C and 60 °C; rod temperatures decay toward ~23–25 °C by ~880 s.*
 
 ## 18.3: Graph
 
-![alt text](oscillation_periods.png)
+![Zero-centered PWM at 100, 200, 300 s](oscillation_periods.png)
 
 ## 18.3: Data Analysis
 
-| Period (s) | Mean Minus Room (take rt = 22) (°C) | Amplitude (°C) | Phase Lag (deg) |
+| Period (s) | Mean minus room (room = 22 °C) (°C) | Amplitude (°C) | Phase lag (deg) |
 |---|---|---|---|
-| 100 | 6.47 | 3.91 | -70 |
-| 200 | 6.34 | 6.61 | -58 |
-| 300 | 5.98 | 8.47 | -50 |
+| 100 | 6.47 | 3.91 | 70 |
+| 200 | 6.34 | 6.61 | 58 |
+| 300 | 5.98 | 8.47 | 50 |
+
+(Lag is reported as a positive number: the TEC temperature lags the PWM.)
 
 ## 18.3: Simulating the time-varying temperature
 
-| Period (s) | Xc (C/PWM) | Mean Minus Room | Amplitude | Phase Lag | Residual Amplitude |
+| Period (s) | Xc (°C/PWM) | Mean minus room (°C) | Amplitude (°C) | Phase lag (deg) | Residual amplitude (°C) |
 |---|---|---|---|---|---|
 | 100 | 0.23 | 3.661 | 3.366 | 78.7 | 0.240 |
 | 100 | 0.46 | 0 | 4.488 | 78.7 | 0 |
 | 200 | 0.23 | 3.661 | 6.377 | 68.3 | 0.473 |
 | 200 | 0.46 | 0 | 8.503 | 68.3 | 0 |
 | 300 | 0.23 | 3.661 | 8.840 | 59.2 | 0.695 |
-| 300 | 0.46 | 0.000 | 11.787 | 59.2 | 0 |
+| 300 | 0.46 | 0 | 11.787 | 59.2 | 0 |
 
-Compare the measured fundamental amplitudes at all three periods. Did holding the PWM amplitude fixed produce the same temperature amplitude?
+**Comparison.** With the same PWM amplitude (u_b = 50), the measured temperature amplitude grows from 3.91 °C at 100 s to 8.47 °C at 300 s, so a fixed PWM amplitude does *not* give a fixed temperature amplitude: the TEC behaves as a first-order low-pass filter. The measured lag decreases with period (70° → 50°), as the model predicts, but the simulation overestimates it by about 9–10°. The unequal-susceptibility model also reproduces the positive mean shift (measured ≈ 6 °C; the χc = 0.23 simulation gives 3.7 °C) and a small residual that repeats at twice the drive frequency. It falls short on the mean offset and on the 100 s amplitude (3.37 vs 3.91 °C for χc = 0.23).
 
-Use the 100 s run for a model–experiment comparison. In the one-lump model, use your measured room and initial temperatures, and match the applied PWM amplitude and period. Overlay the simulated and measured TEC temperatures on a common time axis. Compare their settled means, fundamental amplitudes, and phase lags relative to PWM. Use sinusoidal-fit residuals to assess waveform distortion. Which features does the unequal-susceptibility model reproduce, and where does it fall short?
+## 18.4 Graph
 
-
-## 18.4 Graph: 
-
-![alt text](tec_pwm.png)
+![Positive-only drive](tec_pwm.png)
 
 ## 18.4: Data Analysis
 
-| 100 s Drive | Ua (PWM) | Ub (PWM) | Fundamental Amplitude (°C) | Residual Amplitude (°C) |
+| 100 s Drive | Ua (PWM) | Ub (PWM) | Fundamental amplitude (°C) | Residual amplitude (°C) |
 |---|---|---|---|---|
 | Zero-centered | 0 | 50 | 3.91 | 0.67 |
 | Positive-only | 55 | 50 | 5.79 | 2.95 |
 
 ## 18.4: Simulating the time-varying temperature
 
-| 100 s Drive | Ua (PWM) | Ub (PWM) | Fundamental Amplitude (°C) | Residual Amplitude (°C) |
+| 100 s Drive | Ua (PWM) | Ub (PWM) | Fundamental amplitude (°C) | Residual amplitude (°C) |
 |---|---|---|---|---|
 | Zero-centered | 0 | 50 | 3.67 | 0.24 |
 | Positive-only | 55 | 50 | 4.49 | 0 |
 
 ### Compare the experiment and simulation
 
-Did positive-only PWM produce a more sinusoidal temperature response? Use the residuals from both tables to support your answer and describe any remaining distortion.
-
-These raw-PWM trials establish how the actuator responds in an open loop. Reaching a mean near 40 °C sets up the Stage 3 comparison, where amplitude and phase also matter.
+Positive-only PWM did **not** produce a more sinusoidal temperature in the experiment: the residual rose from 0.67 °C to 2.95 °C. The simulation predicted the opposite (residual 0), because it has no slow thermal drift. In the data the mean TEC temperature keeps climbing over the six cycles (roughly 40 → 48 °C), so the record has not settled and the drift inflates the residual. The amplitude (5.79 vs 4.49 °C) is also higher than simulated. These open-loop trials show how the actuator behaves; reaching a mean near 40 °C sets up the Stage 3 comparison, where amplitude and phase also matter.
 
 ## 18.5 and 18.6
 
@@ -63,53 +60,67 @@ These raw-PWM trials establish how the actuator responds in an open loop. Reachi
 | S18.5 | -5 | 160 | 39.65 | 12.04 | 27.9 |
 | S18.6 | -10 | 255 | 38.33 | 19.54 | 23.0 |
 
+> **Check:** the S18.5 row has the same mean, amplitude (0.753 × 16 = 12.04 °C) and lag as the P-only run in 18.7. Confirm which file it came from; if it is the P-only run, the feedforward *prediction* row should be recomputed from u_a = (T_a − T_room)/χ_h and u_b = T_b/χ_h.
+
 ## 18.7 Graph: PWM Saturation Graph
-![alt text](pwm_by_period.png)
+
+![PWM by period](pwm_by_period.png)
 
 ## 18.7: Data Analysis
 
-| Period | Trial | Kp | Ki | Sample Interval | Mean TEC (°C) | Amplitude Ratio (TEC/setpoint) | Phase Lag | RMS tracking error | PWM Saturation | Run Link and notes |
+| Period (s) | Trial | Kp | Ki | Sample interval | Mean TEC (°C) | Amplitude ratio (TEC/setpoint) | Phase lag (deg) | RMS tracking error (°C) | PWM saturation | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 100 | P only | 10 | 0 | 0.76 s | 39.65 | 0.753 | 27.9 | 5.56 | Never | PWM stayed between -162 and +162 |
-| 100 | Initial PI | Same as P only | 1 | 0.76 s | 37.85 | 1.21 | 35.5 | 9.09 | Both heating and cooling | |
-| 100 | PI tuning trial | 40 | 1 | 0.76 s | 41.83 | 0.913 | 22.2 | 9.45 | Reached limit for both heating and cooling | |
+| 100 | Initial PI | 10 | 1 | 0.76 s | 37.85 | 1.21 | 35.5 | 9.09 | Heating and cooling | |
+| 100 | PI tuning trial | 40 | 1 | 0.76 s | 41.83 | 0.913 | 22.2 | 9.45 | Heating and cooling | |
 | 200 | PI with selected 100 s gains | 40 | 1 | 0.76 s | 40.06 | 1.001 | 8.3 | 1.75 | Heating only | at 14.4 s |
-| 200 | PI retuning if needed | 40 | 1 | 0.76 s | 39.92 | 1.02 | 6.1 | 1.4 | Heating only | at 13.6 s and from ~25–37 s |
-| 300 | PI selected 200 s gains | 40 | 1 | 0.76 s | 40.03 | 1.018 | 3.6 | 0.78 | Heating only | |
-| 300 | PI retuning if needed | - | - | 0.76 s | 40.00 | 1.011 | 5.1 | 1.05 | Cooling only | |
+| 200 | PI retuning | 40 | 1 | 0.76 s | 39.92 | 1.02 | 6.1 | 1.40 | Heating only | at 13.6 s and ~25–37 s |
+| 300 | PI with selected 200 s gains | 40 | 1 | 0.76 s | 40.03 | 1.018 | 3.6 | 0.78 | Heating only | |
+| 300 | PI retuning | 40 | 1 | 0.76 s | 40.00 | 1.011 | 5.1 | 1.05 | Cooling only | (gains unchanged in the log; record the values used) |
+
+Units: Kp in PWM counts per °C; Ki in PWM counts per (°C·s).
 
 ## 18.8
 
 ### 100 s waveform-shape trial
 
-| Drive | Run Link | Fundamental amplitude (°C) | Residual amplitude (°C) |
+| Drive | Run link | Fundamental amplitude (°C) | Residual amplitude (°C) |
 |---|---|---|---|
 | Zero-centered PWM (S18.3) | 18.3 csv | 3.91 | 0.67 |
-| Positive-only PWM (S18.4) | 18.4 csv | 5.79 | 0 |
+| Positive-only PWM (S18.4) | 18.4 csv | 5.79 | **2.95** |
+
+(The earlier table listed 0 for the positive-only residual; that is the simulation value. The measured value is 2.95 °C.)
 
 ### 100 s tracking trial
 
-| Trial | Run Link | Mean Error (°C) (TEC − setpoint) | Fitted/requested amplitude | Phase lag relative to setpoint (deg) | RMS tracking error (°C) |
+| Trial | Run link | Mean error (°C) (TEC − setpoint) | Fitted/requested amplitude | Phase lag relative to setpoint (deg) | RMS tracking error (°C) |
 |---|---|---|---|---|---|
 | Feedforward (S18.6) | 18.6 csv | -1.77 | 1.22 | 23.0 | 7.28 |
 | P only (S18.7) | 18.7 P only | -0.40 | 0.753 | 27.9 | 5.56 |
-| Selected PI (S18.7) | 18.7 PI selected | -2.31 | 1.21 | 35.5 | 9.09 |
+| PI, Kp 40 / Ki 1 (S18.7) | 18.7 PI tuning | +1.83 | 0.913 | 22.2 | 9.45 |
+
+At 100 s no method met the target: PI saturates the PWM on both branches. At 200 s and 300 s, PI with Kp = 40, Ki = 1 met mean error < 0.1 °C, amplitude ratio within 2%, and lag ≤ 8°.
 
 ---
 
-## 18.9 Graph:
-![alt text](f189_amp_phase_v2.png)
-![alt text](f189_fits_v2.png)
+## 18.9 Graph
+
+![Pilot amplitude and phase vs position](f189_amp_phase_v2.png)
+![Per-sensor sinusoid fits](f189_fits_v2.png)
+
+100 s pilot, fit window 200–700 s (quadratic baseline + sinusoid). Sensors A1–A5 at 2, 6.5, 12, 17, 22 cm: amplitude 5.21 → 0.0837 °C, lag 39° → 262°. Slopes: q = 19.7 m⁻¹, q′ = 19.5 rad/m, so κ = ω/(2qq′) ≈ 8.2×10⁻⁵ m²/s (82 mm²/s).
+
+---
 
 # Part 2
 
-## Question 1 
+## Question 1
 
-Uncompensated sinusoidal PWM fitted the PWM with a sine function and did not track the output, so there was always an amplitude and phase offset between the target temperature and the temperature output by the program. P-only control was better than uncompensated sinusoidal PWM because it would correct the PWM based on the error between the current temperature and target temperature. However, P-only control has a significant phase shift between the set temperature and the temperature it was outputting. PI control was able to fix the phase shift between the set temperature and the output temperature so they matched. The 300 s and the 200 s period measurements approached the 40 + 16 sin(2πt/τ) target as they met every criterion. The data sets with Kp of 40 and a Ki of 1 came closest.
+Uncompensated sinusoidal PWM does not produce a sinusoidal temperature with the desired mean, amplitude and phase: the TEC acts as a low-pass filter (amplitude depends on period, lag 50–70°), and the heating/cooling asymmetry shifts the mean. Positive-only drive removed the cooling branch but let the temperature drift, and its measured residual was larger (2.95 vs 0.67 °C). Feedforward overshot the amplitude (ratio 1.22) and still lagged by 23°.
 
-For the table, refer to the table in 18.7. The integral Ki is for fixing the steady-state droop. Because P control requires a non-zero temperature error to maintain the heat flow needed to counteract ambient thermal leaks, there is a permanent offset called the steady-state droop. The integral term, Ki, sums past errors over time, and the accumulated integral term holds a steady baseline output power while also driving error to 0 and thus eliminating the steady-state droop error.
+P-only control corrects by the instantaneous error, so it leaves a droop (amplitude ratio 0.75) and a lag of about 28° at 100 s. The integral term Ki accumulates past error and supplies the steady power needed to cancel ambient losses, driving the mean error to ~0. PI with Kp = 40, Ki = 1 met the targets at 200 s and 300 s (mean within 0.1 °C, amplitude ratio 1.00–1.02, lag 3.6–8.3°). At 100 s the PWM saturated at ±255 on both branches, so no gain choice tracked the 16 °C amplitude; a smaller T_b or a longer period is needed there. See the 18.7 table for the full gain log.
 
-The measured rod-base T1 supplies the Angstrom boundary condition because it is the actual temperature measured directly at the base and it captures the exact thermal wave that enters the rod. Because the Angstrom method relies on comparing downstream sensors, using the setpoint or the embedded TEC would include more than just the thermal diffusivity of the rod material and thus result in an inaccurate solution for the differential equation.
+The rod-base thermistor T1 supplies the Angstrom boundary condition because it is the temperature that actually enters the rod. The setpoint or the embedded TEC sensor includes actuator dynamics and contact resistance that the rod model does not describe.
 
 ---
 
@@ -117,56 +128,77 @@ The measured rod-base T1 supplies the Angstrom boundary condition because it is 
 
 ## Question 2
 
-What do the characteristic lengths mean in T(x,t)? Give the temperature expression, its boundary conditions, and the forms used for the mean and oscillation. Reuse the Stage 6 characteristic-length plot generated from measured parameters over 100–500 s, including fitted lengths and uncertainties. Identify the terms controlling mean excess temperature, oscillation amplitude, and phase. Interpret ℓmean = 1/m, ℓamp = 1/q, and ℓphase = 1/q′. Explain how period affects the lengths, signal quality, and sensor placement. Point to these effects in the Question 4 histories and reference the finite-rod checks and derivation in your notes.
+**Model.** With θ = T − T∞, energy conservation plus Fourier's law give
 
-![alt text](<18.10characteristic length.png>)
-*Figures: (left) Characteristic lengths vs. drive period — ℓamp, ℓphase, and ℓmean with a √P guide; the 100 s ℓmean is marked unreliable and rod 3 is excluded. (right) Amplitude decay vs. sensor index (x/Δ) on a log scale for P = 100–500 s; open markers are points with SNR < 4 and are not fitted.*
+∂θ/∂t = κ ∂²θ/∂x² − νθ, κ = k/(ρc), ν = 4h/(ρc d).
 
-| P (s) | ℓmean = 1/m (cm) | ℓamp = 1/q (cm) | ℓphase = 1/q′ (cm) | α = ω/(2qq′) (Δ²/s) |
+Boundary conditions: θ(0,t) = θ_b cos ωt, and (finite rod, insulated tip) ∂θ/∂x = 0 at x = L. The settled solution is the sum of a stationary mean and an oscillation:
+
+T(x,t) = T∞ + (T_a − T∞) cosh[m(L−x)]/cosh(mL) + Re{ T_b cosh[s(L−x)]/cosh(sL) e^{iωt} }
+
+with m = √(ν/κ) and s = q + iq′ = √((ν + iω)/κ). For a long rod the oscillation reduces to T_b e^(−qx) cos(ωt − q′x), where
+
+q² − q′² = ν/κ, 2qq′ = ω/κ.
+
+**Characteristic lengths.** ℓ_mean = 1/m is where the mean excess temperature falls by a factor e. ℓ_amp = 1/q is where the oscillation amplitude falls by a factor e (to about 37%, not ⅔). ℓ_phase = 1/q′ is the distance for one radian of phase lag. With no side loss q = q′ = √(ω/2κ), so ℓ_amp and ℓ_phase grow roughly as √P. ℓ_mean does not depend on period.
+
+**Measured lengths** (converted with an average sensor spacing Δ ≈ 5 cm from the pilot map; the earlier table used 2.54 cm):
+
+| P (s) | ℓmean = 1/m (cm) | ℓamp = 1/q (cm) | ℓphase = 1/q′ (cm) | κ (10⁻⁵ m²/s) |
 |---|---|---|---|---|
-| 100 | ≈11 ± 5 (unreliable) | 2.1 ± 0.2 | 2.6 ± 0.1 | 0.027 |
-| 200 | 16.7 ± 1.1 | 3.45 ± 0.08 | 3.73 ± 0.08 | 0.032 |
-| 300 | 18.0 ± 1.4 | 4.11 ± 0.05 | 4.50 ± 0.10 | 0.030 |
-| 400 | 18.6 ± 1.5 | 4.78 ± 0.13 | 5.03 ± 0.13 | 0.029 |
-| 500 | 13.7 ± 1.2 | 5.05 ± 0.20 | 5.77 ± 0.15 | 0.028 |
+| 100 | ≈22 ± 10 (unreliable) | 4.1 ± 0.4 | 5.1 ± 0.2 | 6.8 |
+| 200 | 33 ± 2 | 6.8 ± 0.2 | 7.3 ± 0.2 | 8.0 |
+| 300 | 35 ± 3 | 8.1 ± 0.1 | 8.9 ± 0.2 | 7.5 |
+| 400 | 37 ± 3 | 9.4 ± 0.3 | 9.9 ± 0.3 | 7.3 |
+| 500 | 27 ± 2 | 9.9 ± 0.4 | 11.4 ± 0.3 | 7.0 |
 
-The characteristic lengths represent how far it takes for the temperature to decay until ⅔ of its original temperature at the base.
+![Characteristic lengths and amplitude decay](18_10characteristic_length.png)
 
-The temperature expression: T(x,t) = T₀ + ΔT·exp(−x/L꜀)·cos(ωt − x/L꜀), and the characteristic length L꜀ = sqrt(2a/ω), where a is the thermal diffusivity of the rod. The boundary conditions are:
+*Figure: (left) characteristic lengths vs. drive period in units of sensor spacing Δ, with a √P guide; the 100 s ℓmean is unreliable and rod 3 is excluded from the mean fit. (right) Amplitude decay vs. sensor index on a log scale for P = 100–500 s; open markers have SNR < 4 and are not fitted.*
 
-1. At the surface (x = 0): the temperature oscillates sinusoidally around a constant mean: T(0,t) = T₀ + ΔT·cos(ωt).
-2. The temperature remains bounded and approaches the constant mean temperature even when x goes to infinity: lim x→∞ T(x,t) = T₀.
+Longer periods penetrate farther (larger ℓ_amp) but accumulate less phase per unit length; shorter periods give strong signals near the base that decay quickly. Sensors should lie within roughly 1–3 ℓ_amp of the source, and the phase step between neighbours should stay well below a half cycle. ℓ_amp < ℓ_phase at every period, which is the signature of side loss (q > q′). κ is steady at (7.0–8.0)×10⁻⁵ m²/s, consistent with 6061 aluminum.
 
-Mean: T_mean(x) = T₀, where T₀ is the temperature at the base. Oscillation: T_osc(x,t) = ΔT·exp(−x/L꜀)·cos(ωt − x/L꜀).
-
-Period sets how far the thermal wave travels because the oscillation decays as a diffusive wave with q ≈ q′ ≈ √(ω/2α), so ℓamp and ℓphase grow roughly as √P. As for signal quality, short periods gave strong signals near the base but decayed quicker. The sensor should be placed roughly 1–3 ℓamp of the source but not longer than ℓphase, so the phase lag between neighbours stays well below a half cycle and unambiguous.
+**Caution on ℓ_mean.** The finite-tip fit below gives ℓ_mean = √(κ/ν) ≈ 20 cm, but the mean-profile fits give 27–37 cm. The mean is still drifting upward in these records, so ℓ_mean is the least reliable of the three lengths.
 
 ## Question 3
 
-How do the measurements determine diffusivity and heat loss?
+**Method.** For each sensor I fitted T_i(t) = a_i + b_i t + c_i t² + B_i cos(ωt + φ_i) over 300–1200 s of the 300 s PI run. Amplitudes B_i and phase lags relative to rod 1 were then fitted against position, using the pilot positions measured from rod 1 (x = 0, 4.5, 10, 15, 20 cm).
 
-From 300 s PI control:
+| Rod | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Amplitude B (°C) | 8.01 | 4.31 | 2.39 | 1.31 | 0.797 |
+| Lag vs rod 1 (deg) | 0 | 31.8 | 63.1 | 95.2 | 132.9 |
 
-| Period | Q index | Q′ index |
+Cross-check with the cycle-by-cycle index fits: q index 0.5906, q′ index 0.5591 per sensor step, which with Δ ≈ 5 cm gives q ≈ 11.8 m⁻¹ and q′ ≈ 11.2 m⁻¹.
+
+**Semi-infinite slopes (rods 1–5):**
+
+- q = 11.5 ± 0.3 m⁻¹, q′ = 11.4 ± 0.3 rad/m
+- κ = ω/(2qq′) = (8.0 ± 0.3)×10⁻⁵ m²/s, k = ρcκ = 194 ± 9 W/(m·K)
+- ν = κ(q² − q′²) = (2 ± 8)×10⁻⁴ s⁻¹, so q ≈ q′ and **ν and h are unresolved by the slopes alone**.
+
+**Finite insulated-tip fit** (L = 0.30 m, all four complex amplitude ratios):
+
+| Quantity | Value | Unit |
 |---|---|---|
-| 1 | 0.6086 | 0.5962 |
-| 2 | 0.5929 | 0.5382 |
-| 3 | 0.5812 | 0.5597 |
-| 4 | 0.5979 | 0.5793 |
-| **Average (2–4)** | **0.5906** | **0.5591** |
+| κ | (7.3 ± 0.3)×10⁻⁵ | m²/s |
+| k = ρcκ | 177 ± 10 | W/(m·K) |
+| ν | (1.8 ± 0.3)×10⁻³ | s⁻¹ |
+| h = ρc d ν/4 | 14 ± 2 | W/(m²·K) |
 
-- q = 23.25 ± 0.34 m⁻¹
-- q′ = 22.01 ± 0.81 m⁻¹
-- κ = (2.05 ± 0.09) × 10⁻⁵ m²/s
-- ν = (1.16 ± 0.76) × 10⁻³ s⁻¹
+with ρc = 2700 × 896 J/(m³·K) and d = 12.7 mm. Uncertainties combine sensor positions (±2 mm), L (±2 cm), the spread from dropping sensors, and ρc (±4%). κ varied by about 1% across fit windows. The result is 6% above the 167 W/(m·K) literature value for 6061-T6.
 
-Cycle 2 shows the greatest deviation of the phase coefficient (q′). The three retained cycles are reasonably consistent with a shared spatial model. The mean temperature supports all five sensors. An exponential fit to the cycle-averaged sensor temperatures gives an R² of approximately 0.9995, with an RMS residual of approximately 0.045 °C and a maximum absolute residual of approximately 0.069 °C.
-
-One big limitation is that the sensor temperatures continue to rise, indicating that the experiment has not reached perfect thermal equilibrium. This drift can affect data precision. In addition, the heat loss to the surroundings was not quantified. Overall, the finite-length and transverse-Biot assumptions remain to be checked using the apparatus geometry and material properties.
+**Limits.** The sensor map for this run was assumed equal to the pilot map; κ scales with position squared, so this must be confirmed (with 2.54 cm spacing κ would be 2.0×10⁻⁵ m²/s, which disagrees with both the pilot and the literature). The far sensors are still drifting upward, so the run is not perfectly settled. h is not measured independently, and the finite-length and transverse-Biot checks have not been done.
 
 ## Question 4
 
-How well do theory, experiment, and simulation agree?
+**How well do theory, experiment and simulation agree?** For the 300 s run, the finite-tip model fitted to rods 2–5 reproduces the measured amplitude ratios and lags to a few percent:
 
-The simulation and experiment roughly agree. They both have oscillatory behavior, phase shift with respect to length of the rod, and temperature decay. Both models can be oscillatory when we try to break the model. Except with the same parameters, the simulation was aligning with T_set too well, while switching between heating and cooling, there was asymmetry in experimental data. The theory correctly predicted oscillation, and since the simulation predicts experiment pretty well, there is a theory that mostly correctly describes the observation.
+| Rod | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|
+| Amplitude ratio, model | 0.572 | 0.288 | 0.151 | 0.079 |
+| Amplitude ratio, measured | 0.538 | 0.298 | 0.164 | 0.100 |
+| Lag (deg), model | 29.5 | 65.2 | 98.0 | 135.0 |
+| Lag (deg), measured | 31.8 | 63.1 | 95.2 | 132.9 |
 
+The largest discrepancy is the amplitude at rod 5 (0.100 vs 0.079), which also shows the sensitivity of the far sensors to noise, drift and the tip boundary condition. The simulation reproduces oscillation, decay and phase lag along the rod, but it tracks T_set more closely than the experiment does, and it lacks the heating/cooling asymmetry and slow drift seen in the data. The theory therefore describes the observations well at the level of a few percent in amplitude ratio and a few degrees in phase, with the main open questions being sensor positions, settling, and the independent check of h.

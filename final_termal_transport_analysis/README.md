@@ -292,11 +292,12 @@ $$\frac{\partial \theta}{\partial t} = \kappa \frac{\partial^2 \theta}{\partial 
 
 The settled solution is the sum of a stationary mean and an oscillation:
 
-$$T(x,t) = T_{\infty} + (T_a - T_{\infty}) \frac{\cosh\left[m(L-x)\right]}{\cosh(mL)} + \text{Re}\left\{ T_b \frac{\cosh\left[s(L-x)\right]}{\cosh(sL)} e^{i\omega t} \right\}$$
+$$T(x,t) = T_{\infty} + (T_a - T_{\infty}) \frac{\cosh[m(L-x)]}{\cosh(mL)} + \text{Re}\left\{ T_b \frac{\cosh[s(L-x)]}{\cosh(sL)} e^{i\omega t} \right\}$$
 
 with $m = \sqrt{\frac{\nu}{\kappa}}$ and $s = q + iq' = \sqrt{\frac{\nu + i\omega}{\kappa}}$. For a long rod, the oscillation reduces to $T_b e^{-qx} \cos(\omega t - q'x)$, where:
 
 $$q^2 - q'^2 = \frac{\nu}{\kappa}, \quad 2qq' = \frac{\omega}{\kappa}$$
+
 
 **Characteristic lengths.** ℓ_mean = 1/m is where the mean excess temperature falls by a factor e. ℓ_amp = 1/q is where the oscillation amplitude falls by a factor e (to about 37%, not ⅔). ℓ_phase = 1/q′ is the distance for one radian of phase lag. With no side loss q = q′ = √(ω/2κ), so ℓ_amp and ℓ_phase grow roughly as √P. ℓ_mean does not depend on period.
 

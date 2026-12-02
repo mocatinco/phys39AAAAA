@@ -300,8 +300,8 @@ q² − q′² = ν/κ, 2qq′ = ω/κ.
 | 400 | 37 ± 3 | 9.4 ± 0.3 | 9.9 ± 0.3 | 7.3 |
 | 500 | 27 ± 2 | 9.9 ± 0.4 | 11.4 ± 0.3 | 7.0 |
 
-![Characteristic lengths and amplitude decay](18_10characteristic_length.png)
 
+![characteristic length, amplitude decay, phase shift length](char_lengths_all.png)
 *Figure: (left) characteristic lengths vs. drive period in units of sensor spacing Δ, with a √P guide; the 100 s ℓmean is unreliable and rod 3 is excluded from the mean fit. (right) Amplitude decay vs. sensor index on a log scale for P = 100–500 s; open markers have SNR < 4 and are not fitted.*
 
 Longer periods penetrate farther (larger ℓ_amp) but accumulate less phase per unit length; shorter periods give strong signals near the base that decay quickly. Sensors should lie within roughly 1–3 ℓ_amp of the source, and the phase step between neighbours should stay well below a half cycle. ℓ_amp < ℓ_phase at every period, which is the signature of side loss (q > q′). κ is steady at (7.0–8.0)×10⁻⁵ m²/s, consistent with 6061 aluminum.

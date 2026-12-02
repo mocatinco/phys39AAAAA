@@ -292,7 +292,7 @@ $$\frac{\partial \theta}{\partial t} = \kappa \frac{\partial^2 \theta}{\partial 
 
 The settled solution is the sum of a stationary mean and an oscillation:
 
-$$T(x,t) = T_{\infty} + (T_a - T_{\infty}) \frac{\cosh\left[m(L-x)\right]}{\cosh(mL)} + \operatorname{Re}\left\{ T_b \frac{\cosh\left[s(L-x)\right]}{\cosh(sL)} e^{i\omega t} \right\}$$
+$$T(x,t) = T_{\infty} + (T_a - T_{\infty}) \frac{\cosh\left[m(L-x)\right]}{\cosh(mL)} + \text{Re}\left\{ T_b \frac{\cosh\left[s(L-x)\right]}{\cosh(sL)} e^{i\omega t} \right\}$$
 
 with $m = \sqrt{\frac{\nu}{\kappa}}$ and $s = q + iq' = \sqrt{\frac{\nu + i\omega}{\kappa}}$. For a long rod, the oscillation reduces to $T_b e^{-qx} \cos(\omega t - q'x)$, where:
 

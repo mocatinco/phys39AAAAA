@@ -1,11 +1,15 @@
 # 1. Calculating The Transverse Biot Number
 ## a. Calculating it directly: 
 Checking the one lump approximation is valid: 
-$$\text{Bi}_{\perp} = \frac{hR}{2k}$$ 
-and take k = 167 $$\text{\frac{W}/{mK}}$$ (literature value)
-then, 
+Checking that the lumped capacitance approximation is valid:
+
+$$\text{Bi}_{\perp} = \frac{hR}{2k}$$
+
+Taking $k = 167\ \frac{\text{W}}{\text{m} \cdot \text{K}}$ (literature value):
+
 $$\text{Bi}_{\perp} = \frac{h L_c}{k} = \frac{\left(10\ \frac{\text{W}}{\text{m}^2 \cdot \text{K}}\right) \left(\frac{0.0127\ \text{m}}{2}\right)}{167\ \frac{\text{W}}{\text{m} \cdot \text{K}}} \approx 3.80 \times 10^{-4}$$
-which is much smaller than 1 so we can approximate our rod to have one temperature throughout all of its cross sections. 
+
+Since $\text{Bi}_{\perp} \ll 1$, we can approximate the rod as having a uniform temperature across all of its cross sections.
 
 ## b. Double Checking with Measured Stationary Temperature: 
 Graph: 

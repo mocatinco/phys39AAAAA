@@ -258,6 +258,10 @@ At 100 s no method met the target: PI saturates the PWM on both branches. At 200
 
 100 s pilot, fit window 200–700 s (quadratic baseline + sinusoid). Sensors A1–A5 at 2, 6.5, 12, 17, 22 cm: amplitude 5.21 → 0.0837 °C, lag 39° → 262°. Slopes: q = 19.7 m⁻¹, q′ = 19.5 rad/m, so κ = ω/(2qq′) ≈ 8.2×10⁻⁵ m²/s (82 mm²/s).
 
+![alt text](18.10_200s_fits.png)
+![alt text](18.10_300s_fits.png)
+![alt text](18.10_400s_fits.png)
+![alt text](18.10_500s_fits.png)
 ---
 
 # Part 2

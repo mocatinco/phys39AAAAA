@@ -285,16 +285,36 @@ The rod-base thermistor T1 supplies the Angstrom boundary condition because it i
 ## Question 2
 
 **Model.** With θ = T − T∞, energy conservation plus Fourier's law give
+### Governing Equation
 
-$$\frac{\partial \theta}{\partial t} = \kappa \frac{\partial^2 \theta}{\partial x^2} - \nu \theta, \quad \kappa = \frac{k}{\rho c}, \quad \nu = \frac{4h}{\rho c d}$$
+$$\frac{\partial \theta}{\partial t} = \kappa \frac{\partial^2 \theta}{\partial x^2} - \nu \theta$$
 
-**Boundary conditions:** $\theta(0,t) = \theta_b \cos(\omega t)$, and (finite rod, insulated tip) $\frac{\partial \theta}{\partial x} = 0$ at $x = L$. 
+where:
+* $\kappa = \frac{k}{\rho c}$
+* $\nu = \frac{4h}{\rho c d}$
 
-The settled solution is the sum of a stationary mean and an oscillation:
+### Boundary Conditions
 
-$$T(x,t) = T_{\infty} + (T_a - T_{\infty}) \frac{\cosh[m(L-x)]}{\cosh(mL)} + \text{Re}\left\{ T_b \frac{\cosh[s(L-x)]}{\cosh(sL)} e^{i\omega t} \right\}$$
+* **Base ($x = 0$):** $\theta(0, t) = \theta_b \cos(\omega t)$
+* **Insulated tip ($x = L$):** $\frac{\partial \theta}{\partial x} = 0$
 
-with $m = \sqrt{\frac{\nu}{\kappa}}$ and $s = q + iq' = \sqrt{\frac{\nu + i\omega}{\kappa}}$. For a long rod, the oscillation reduces to $T_b e^{-qx} \cos(\omega t - q'x)$, where:
+### Settled Solution
+
+The settled solution is the sum of a stationary mean and a periodic oscillation:
+
+$$T(x,t) = T_{\infty} + (T_a - T_{\infty}) \frac{\cosh[m(L-x)]}{\cosh(mL)} + \text{Re}\left\\{ T_b \frac{\cosh[s(L-x)]}{\cosh(sL)} e^{i\omega t} \right\\}$$
+
+with:
+* $m = \sqrt{\frac{\nu}{\kappa}}$
+* $s = q + iq' = \sqrt{\frac{\nu + i\omega}{\kappa}}$
+
+### Long-Rod Approximation
+
+For a long rod ($L \to \infty$), the oscillation term reduces to:
+
+$$T_{\text{osc}}(x,t) = T_b e^{-qx} \cos(\omega t - q'x)$$
+
+where $q$ and $q'$ satisfy:
 
 $$q^2 - q'^2 = \frac{\nu}{\kappa}, \quad 2qq' = \frac{\omega}{\kappa}$$
 

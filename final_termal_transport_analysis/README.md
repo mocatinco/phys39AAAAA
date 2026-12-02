@@ -286,15 +286,17 @@ The rod-base thermistor T1 supplies the Angstrom boundary condition because it i
 
 **Model.** With θ = T − T∞, energy conservation plus Fourier's law give
 
-∂θ/∂t = κ ∂²θ/∂x² − νθ, κ = k/(ρc), ν = 4h/(ρc d).
+$$\frac{\partial \theta}{\partial t} = \kappa \frac{\partial^2 \theta}{\partial x^2} - \nu \theta, \quad \kappa = \frac{k}{\rho c}, \quad \nu = \frac{4h}{\rho c d}$$
 
-Boundary conditions: θ(0,t) = θ_b cos ωt, and (finite rod, insulated tip) ∂θ/∂x = 0 at x = L. The settled solution is the sum of a stationary mean and an oscillation:
+**Boundary conditions:** $\theta(0,t) = \theta_b \cos(\omega t)$, and (finite rod, insulated tip) $\frac{\partial \theta}{\partial x} = 0$ at $x = L$. 
 
-T(x,t) = T∞ + (T_a − T∞) cosh[m(L−x)]/cosh(mL) + Re{ T_b cosh[s(L−x)]/cosh(sL) e^{iωt} }
+The settled solution is the sum of a stationary mean and an oscillation:
 
-with m = √(ν/κ) and s = q + iq′ = √((ν + iω)/κ). For a long rod the oscillation reduces to T_b e^(−qx) cos(ωt − q′x), where
+$$T(x,t) = T_{\infty} + (T_a - T_{\infty}) \frac{\cosh\left[m(L-x)\right]}{\cosh(mL)} + \operatorname{Re}\left\{ T_b \frac{\cosh\left[s(L-x)\right]}{\cosh(sL)} e^{i\omega t} \right\}$$
 
-q² − q′² = ν/κ, 2qq′ = ω/κ.
+with $m = \sqrt{\frac{\nu}{\kappa}}$ and $s = q + iq' = \sqrt{\frac{\nu + i\omega}{\kappa}}$. For a long rod, the oscillation reduces to $T_b e^{-qx} \cos(\omega t - q'x)$, where:
+
+$$q^2 - q'^2 = \frac{\nu}{\kappa}, \quad 2qq' = \frac{\omega}{\kappa}$$
 
 **Characteristic lengths.** ℓ_mean = 1/m is where the mean excess temperature falls by a factor e. ℓ_amp = 1/q is where the oscillation amplitude falls by a factor e (to about 37%, not ⅔). ℓ_phase = 1/q′ is the distance for one radian of phase lag. With no side loss q = q′ = √(ω/2κ), so ℓ_amp and ℓ_phase grow roughly as √P. ℓ_mean does not depend on period.
 

@@ -341,7 +341,15 @@ Longer periods penetrate farther (larger ℓ_amp) but accumulate less phase per 
 
 ## Question 3
 
-**Method.** For each sensor I fitted T_i(t) = a_i + b_i t + c_i t² + B_i cos(ωt + φ_i) over 300–1200 s of the 300 s PI run. Amplitudes B_i and phase lags relative to rod 1 were then fitted against position, using the pilot positions measured from rod 1 (x = 0, 4.5, 10, 15, 20 cm).
+### Method
+
+For each sensor $i$, the temperature data was fitted over $t \in [300, 1200]\text{ s}$ of the $300\text{ s}$ PI run using the model:
+
+$$T_i(t) = a_i + b_i t + c_i t^2 + B_i \cos(\omega t + \phi_i)$$
+
+The extracted amplitudes ($B_i$) and phase lags ($\Delta\phi_i$) relative to **rod 1** were then fitted against axial position using the pilot sensor coordinates measured from rod 1:
+
+$$x \in \{0,\ 4.5,\ 10,\ 15,\ 20\}\text{ cm}$$
 
 | Rod | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
